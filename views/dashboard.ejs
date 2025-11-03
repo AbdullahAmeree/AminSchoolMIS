@@ -1,0 +1,78 @@
+<%- include('layouts/header') %>
+
+<div class="container-fluid py-4">
+  <div class="row">
+    <div class="col-12">
+      <!-- Welcome Header -->
+      <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-tachometer-alt fa-lg me-3"></i>
+            <div>
+              <h4 class="mb-0">Dashboard Overview</h4>
+              <small class="opacity-75">Welcome to Amin School Management System</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="row">
+        <div class="col-md-4">
+          <div class="card stat-card mb-4">
+            <div class="card-body">
+              <div class="d-flex align-items-center">
+                <div class="me-3">
+                  <i class="fas fa-users fa-2x text-primary"></i>
+                </div>
+                <div>
+                  <h6 class="text-uppercase text-muted mb-1">Total Students</h6>
+                  <h3 class="mb-0"><%= totalStudents %></h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card stat-card mb-4">
+            <div class="card-body">
+              <div class="d-flex align-items-center">
+                <div class="me-3">
+                  <i class="fas fa-dollar-sign fa-2x text-success"></i>
+                </div>
+                <div>
+                  <h6 class="text-uppercase text-muted mb-1">Total Fees Collected</h6>
+                  <h3 class="mb-0">$<%= totalFees %></h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card stat-card mb-4">
+            <div class="card-body">
+              <div class="d-flex align-items-center">
+                <div class="me-3">
+                  <i class="fas fa-rocket fa-2x text-info"></i>
+                </div>
+                <div>
+                  <h6 class="text-uppercase text-muted mb-1">Quick Actions</h6>
+                  <div class="d-flex gap-2 mt-2">
+                    <a href="/students/add" class="btn btn-primary btn-sm">
+                      <i class="fas fa-user-plus me-1"></i>Add Student
+                    </a>
+                    <a href="/students" class="btn btn-outline-primary btn-sm">
+                      <i class="fas fa-list me-1"></i>View Students
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('layouts/footer') %>

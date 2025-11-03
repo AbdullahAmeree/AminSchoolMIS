@@ -1,0 +1,148 @@
+<%- include('../layouts/header') %>
+
+<div class="container-fluid py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-10 col-xl-8">
+      <!-- Header Card -->
+      <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-edit fa-lg me-3"></i>
+            <div>
+              <h4 class="mb-0">Edit Student</h4>
+              <small class="opacity-75">Update student information below</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Card -->
+      <div class="card">
+        <div class="card-body p-4">
+          <form action="/students/edit/<%= student._id %>?_method=PUT" method="POST" class="row g-4">
+            <!-- Student ID & Full Name -->
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Student ID <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="fas fa-id-card text-muted"></i>
+                </span>
+                <input name="studentId" value="<%= student.studentId %>" class="form-control" required />
+              </div>
+            </div>
+            
+            <div class="col-md-8">
+              <label class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="fas fa-user text-muted"></i>
+                </span>
+                <input name="fullName" value="<%= student.fullName %>" required class="form-control" />
+              </div>
+            </div>
+
+            <!-- Father Name & NIC -->
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Father's Name</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="fas fa-user-friends text-muted"></i>
+                </span>
+                <input name="fatherName" value="<%= student.fatherName %>" class="form-control" />
+              </div>
+            </div>
+            
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">NIC Number</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="fas fa-address-card text-muted"></i>
+                </span>
+                <input name="nicNumber" value="<%= student.nicNumber %>" class="form-control" />
+              </div>
+            </div>
+
+            <!-- DOB, Gender, Class -->
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Date of Birth</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="fas fa-calendar text-muted"></i>
+                </span>
+                <input type="date" name="dob" value="<%= student.dob ? student.dob.toISOString().slice(0,10) : '' %>" class="form-control" />
+              </div>
+            </div>
+            
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Gender</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="fas fa-venus-mars text-muted"></i>
+                </span>
+                <select name="gender" class="form-select">
+                  <option value="Male" <%= student.gender==='Male' ? 'selected' : '' %>>Male</option>
+                  <option value="Female" <%= student.gender==='Female' ? 'selected' : '' %>>Female</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Class</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="fas fa-graduation-cap text-muted"></i>
+                </span>
+                <input name="class" value="<%= student.class %>" class="form-control" />
+              </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Phone Number</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="fas fa-phone text-muted"></i>
+                </span>
+                <input name="phone" value="<%= student.phone %>" class="form-control" />
+              </div>
+            </div>
+            
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Email Address</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="fas fa-envelope text-muted"></i>
+                </span>
+                <input name="email" value="<%= student.email %>" type="email" class="form-control" />
+              </div>
+            </div>
+            
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Fee Amount</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="fas fa-dollar-sign text-muted"></i>
+                </span>
+                <input name="fee" value="<%= student.fee %>" type="number" class="form-control" />
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="col-12 mt-4 pt-3 border-top">
+              <div class="d-flex gap-3">
+                <button type="submit" class="btn btn-primary px-4 py-2">
+                  <i class="fas fa-save me-2"></i>Update Student
+                </button>
+                <a href="/students" class="btn btn-outline-secondary px-4 py-2">
+                  <i class="fas fa-times me-2"></i>Cancel
+                </a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../layouts/footer') %>

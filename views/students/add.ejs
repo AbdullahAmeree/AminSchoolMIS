@@ -1,0 +1,221 @@
+<%- include('../layouts/header') %>
+
+<div class="container-fluid py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-10 col-xl-8">
+      <!-- Header Card -->
+      <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-user-plus fa-lg me-3"></i>
+            <div>
+              <h4 class="mb-0">Add New Student</h4>
+              <small class="opacity-75">Enter student information below</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Card -->
+      <div class="card">
+        <div class="card-body p-4">
+          <form action="/students/add" method="POST" class="row g-4">
+            <!-- Student ID & Full Name -->
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Student ID</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="fas fa-id-card text-muted"></i>
+                </span>
+                <input name="studentId" class="form-control" placeholder="Auto-generated if blank" />
+              </div>
+              <small class="form-text text-muted">Leave blank for auto-generation</small>
+            </div>
+            
+            <div class="col-md-8">
+              <label class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="fas fa-user text-muted"></i>
+                </span>
+                <input name="fullName" required class="form-control" placeholder="Enter full name" />
+              </div>
+            </div>
+
+            <!-- Father Name & NIC -->
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Father's Name</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="fas fa-user-friends text-muted"></i>
+                </span>
+                <input name="fatherName" class="form-control" placeholder="Father's full name" />
+              </div>
+            </div>
+            
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">NIC Number</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="fas fa-address-card text-muted"></i>
+                </span>
+                <input name="nicNumber" class="form-control" placeholder="National ID number" />
+              </div>
+            </div>
+
+            <!-- DOB, Gender, Class -->
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Date of Birth</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="fas fa-calendar text-muted"></i>
+                </span>
+                <input type="date" name="dob" class="form-control" />
+              </div>
+            </div>
+            
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Gender</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="fas fa-venus-mars text-muted"></i>
+                </span>
+                <select name="gender" class="form-select">
+                  <option value="">Select Gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Class</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="fas fa-graduation-cap text-muted"></i>
+                </span>
+                <input name="class" class="form-control" placeholder="e.g., Grade 10-A" />
+              </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Phone Number</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="fas fa-phone text-muted"></i>
+                </span>
+                <input name="phone" class="form-control" placeholder="Phone number" />
+              </div>
+            </div>
+            
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Email Address</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="fas fa-envelope text-muted"></i>
+                </span>
+                <input name="email" type="email" class="form-control" placeholder="email@example.com" />
+              </div>
+            </div>
+            
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Fee Amount</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="fas fa-dollar-sign text-muted"></i>
+                </span>
+                <input name="fee" type="number" step="0.01" class="form-control" placeholder="0.00" />
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="col-12 mt-4 pt-3 border-top">
+              <div class="d-flex gap-3">
+                <button type="submit" class="btn btn-primary px-4 py-2">
+                  <i class="fas fa-save me-2"></i>Save Student
+                </button>
+                <a href="/students" class="btn btn-outline-secondary px-4 py-2">
+                  <i class="fas fa-times me-2"></i>Cancel
+                </a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.form-label {
+  color: #495057;
+  margin-bottom: 0.5rem;
+}
+
+.form-control, .form-select {
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #4361ee;
+  box-shadow: 0 0 0 0.2rem rgba(67, 97, 238, 0.1);
+}
+
+.input-group-text {
+  border: 1px solid #dee2e6;
+  border-right: none;
+  background-color: #f8f9fa;
+  transition: all 0.2s ease;
+}
+
+.form-control:focus + .input-group-text,
+.form-control:focus ~ .input-group-text {
+  border-color: #4361ee;
+}
+
+.card {
+  border: none;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.card-header {
+  border-radius: 0.75rem 0.75rem 0 0 !important;
+  border: none;
+}
+
+.btn {
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4361ee, #3a0ca3);
+  border: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+}
+
+.btn-outline-secondary:hover {
+  transform: translateY(-1px);
+}
+
+.text-danger {
+  color: #dc3545 !important;
+}
+
+.form-text {
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+</style>
+
+<%- include('../layouts/footer') %>
