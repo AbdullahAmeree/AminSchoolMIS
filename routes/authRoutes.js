@@ -10,6 +10,29 @@ router.get('/seed-admin', async (req,res)=>{
   res.send('Admin user created: admin / admin123');
 });
 
+router.get('/signup', (req,res)=>{
+  res.render('auth/signup');
+});
+
+router.post('/signup', async (req,res)=>{
+  const { username, password, confirmPassword } = req.body;
+  
+  if(password !== confirmPassword){
+    req.flash('error','Passwords do not match');
+    return res.redirect('/signup');
+  }
+  
+  const existingUser = await User.findOne({ username });
+  if(existingUser){
+    req.flash('error','Username already exists');
+    return res.redirect('/signup');
+  }
+  
+  await User.create({ username, password });
+  req.flash('success','Account created successfully. Please login.');
+  res.redirect('/login');
+});
+
 router.get('/login', (req,res)=>{
   res.render('auth/login');
 });
